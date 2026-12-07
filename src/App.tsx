@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
+import SocialFollowWidget from './components/SocialFollowWidget';
 import { ECO_STORAGE_KEYS, readEcoCookie, setEcoCookie, writeSessionPreference } from './clientStorage';
 import {
   ArrowUpRight,
@@ -199,10 +200,11 @@ function HomePage() {
           <p className="hero-subtitle">An example space for building challenges, puzzles, and little discoveries. The prompts can be personalized with projects that are okay to share.</p>
           <div className="hero-actions standardized-actions">
             <a className="primary-button logo-button hero-cta" href="https://0661619230.com"><ThemeModeIcon /> 0661619230.com <ArrowUpRight size={16} /></a>
-            <a className="secondary-button hero-cta" href={PARENT_PROFILE_URL} target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
+            <a className="secondary-button hero-cta" href="https://github.com/khadijaSon" target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/music.html"><AudioLines size={16} /> Music <ArrowUpRight size={15} /></a>
           </div>
+           <SocialFollowWidget />
           <p className="hero-caption">Ask · explore · make</p>
         </div>
       </section>
