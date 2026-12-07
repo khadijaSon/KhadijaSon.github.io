@@ -16,7 +16,7 @@ export default function MusicPage() {
         <div className="music-page-actions">
           <button type="button" className="primary-button" onClick={openMusicLibrary}><AudioLines size={16} /> Open music library <ArrowUpRight size={15} /></button>
           <a className="secondary-button" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
-          <a className="secondary-button" href="https://github.com/KhadijaChahmoud" target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
+          <a className="secondary-button" href="https://github.com/khadijaSon" target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
         </div>
       </section>
     </main>
