@@ -183,7 +183,7 @@ function HomePage() {
         <div className="hero-content">
           <p className="eyebrow">CURIOSITY LAB · BUILDING · PUZZLES</p>
           <div className="hero-heading-row">
-            <h1>Hi, I’m <span>the creator behind Curiosity Lab.</span><br /><span className="gradient-text">I explore curious ideas.</span></h1>
+            <h1>Hi, I’m <span>the creator behind Curiosity Lab.</span> <span className="gradient-text">I explore curious ideas.</span></h1>
             <button
               className="hero-avatar-button"
               type="button"
