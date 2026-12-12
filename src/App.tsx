@@ -30,6 +30,8 @@ import PwaInstallButton from './components/PwaInstallButton';
 import TimelinePage from './TimelinePage';
 import MusicPage from './MusicPage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
+import RedditAutomationPage from './RedditAutomationPage';
+import InstagramAutomationPage from './InstagramAutomationPage';
 import { PUBLIC_PLAYLIST } from './music/playlist';
 
 const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
@@ -110,8 +112,8 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <div className="sidebar-divider" />
             <a href={PARENT_SITE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><House size={18} /><span>Family website</span></a>
             <a href={PARENT_PROFILE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><Github size={18} /><span>Parent GitHub</span></a>
-            <a href="https://simoouahbi.github.io/instagram-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><Instagram size={18} /><span>Instagram Agent</span></a>
-            <a href="https://simoouahbi.github.io/reddit-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><MessageCircle size={18} /><span>Reddit Agent</span></a>
+            <a href="/instagram-automation.html" className="sidebar-link"><Instagram size={18} /><span>Instagram Agent</span></a>
+            <a href="/reddit-automation.html" className="sidebar-link"><MessageCircle size={18} /><span>Reddit Agent</span></a>
           </nav>
           <p className="sidebar-footnote">A family-supported space. A parent reviews what is shared here.</p>
         </div>
@@ -348,9 +350,13 @@ export default function App() {
   const isAbout = pathname.endsWith('/about.html');
   const isTimeline = pathname.endsWith('/timeline.html');
   const isMusic = pathname.endsWith('/music.html');
+  const isInstagramAutomation = pathname.endsWith('/instagram-automation.html');
+  const isRedditAutomation = pathname.endsWith('/reddit-automation.html');
   const isProtectedUsers = pathname.startsWith(PROTECTED_USERS_URL);
   useEffect(() => {
-    const appPaths = new Set(['/', '/index.html', '/about.html', '/timeline.html', '/music.html', PROTECTED_USERS_URL]);
+    const appPaths = new Set(['/', '/index.html', '/about.html', '/timeline.html', '/music.html', '/instagram-automation.html',
+      '/reddit-automation.html',
+      PROTECTED_USERS_URL]);
     const handleNavigation = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -402,6 +408,10 @@ export default function App() {
       ? 'Music Library'
       : isProtectedUsers
       ? `Protected Users | ${SITE_TITLE}`
+      : isInstagramAutomation
+        ? 'Instagram Agent | ECO'
+      : isRedditAutomation
+        ? 'Reddit Agent | ECO'
       : isTimeline
         ? `Project ideas | ${SITE_TITLE}`
         : isAbout
@@ -414,7 +424,7 @@ export default function App() {
     } catch {
       // The selected theme remains active for this page even if storage is disabled.
     }
-  }, [isAbout, isMusic, isProtectedUsers, isTimeline, theme]);
+  }, [isAbout, isMusic, isProtectedUsers, isTimeline, theme, isInstagramAutomation, isRedditAutomation]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -464,7 +474,7 @@ export default function App() {
         />
         <div className="main-container">
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
-          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
+          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
           <EcoRightSidebar
             open={rightOpen}
             onClose={() => closeSidebar('right')}
