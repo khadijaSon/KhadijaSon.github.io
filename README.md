@@ -51,6 +51,3 @@ Create a production build with `npm run build`.
 
 The site shares its layout and basic accessibility features with the family
 website while keeping its own example content and portrait.
-
-
-
