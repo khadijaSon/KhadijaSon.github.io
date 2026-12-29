@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import SocialFollowWidget from './components/SocialFollowWidget';
+import { SocialLinksMenu } from './components/SocialLinksMenu';
 import { ECO_STORAGE_KEYS, readEcoCookie, setEcoCookie, writeSessionPreference } from './clientStorage';
 import {
   ArrowUpRight,
@@ -207,6 +208,7 @@ function HomePage() {
             <a className="primary-button logo-button hero-cta" href="https://0661619230.com/protected-users/account"><ThemeModeIcon /> 0661619230.com <ArrowUpRight size={16} /></a>
             <a className="secondary-button hero-cta" href="https://github.com/khadijaSon" target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
+            <SocialLinksMenu />
           </div>
            <SocialFollowWidget />
           <p className="hero-caption">Ask · explore · make</p>
