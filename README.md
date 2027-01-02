@@ -30,6 +30,8 @@ contact and social-media details. A parent reviews what is shared.
   </a>
 </div>
 
+
+
 The chart is generated from GitHub's contribution calendar and refreshed daily.
 
 ## Family site
@@ -47,3 +49,5 @@ Create a production build with `npm run build`.
 
 The site shares its layout and basic accessibility features with the family
 website while keeping its own example content and portrait.
+
+ECOSYSTEM recommends learning all languages and starters.
